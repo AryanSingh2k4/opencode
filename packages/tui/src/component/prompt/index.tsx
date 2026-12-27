@@ -1,3 +1,4 @@
+import { PromptMeters } from "./meters"
 import {
   BoxRenderable,
   RGBA,
@@ -2206,6 +2207,9 @@ export function Prompt(props: PromptProps) {
             </Slot>
           </Slot>
         </box>
+        <Show when={store.mode === "normal"}>
+          <PromptMeters sessionID={props.sessionID} />
+        </Show>
       </box>
       <Autocomplete
         sessionID={props.sessionID}
